@@ -22,6 +22,12 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"
     onload="window.__cdnStatus.xlsx = true;"
     onerror="window.__cdnStatus.xlsx = false; console.warn('SheetJS CDN unavailable — Excel upload/export disabled.');"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"
+    onload="window.__cdnStatus.jspdf = true;"
+    onerror="window.__cdnStatus.jspdf = false;"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"
+    onload="window.__cdnStatus.autotable = true;"
+    onerror="window.__cdnStatus.autotable = false;"></script>
   <script>
     if (typeof tailwind !== 'undefined') {
       tailwind.config = {
@@ -2813,97 +2819,257 @@
     };
 
     // =========================================================================
-    // 5B. SECTION-WISE PRINT / SAVE AS PDF (A4 LANDSCAPE, EXACT SCREEN FORMAT)
+    // 5B. DIRECT SECTION-WISE A4 PDF GENERATOR (IPHONE SAFARI + DESKTOP)
     // =========================================================================
-    window.printDashboardSection = function(sectionId, filePrefix) {
+    function buildPureJsMinimalPdf(titleText, subtitleText, headers, rows) {
+      // Zero-dependency fallback A4 Landscape PDF generator if CDN jsPDF is offline
+      const escPdf = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)').replace(/[^\x20-\x7E]/g, ' ');
+      const pageW = 842, pageH = 595, marginX = 28;
+      const linesPerPage = 34;
+      const pagesData = [];
+      for (let i = 0; i < Math.max(1, rows.length); i += linesPerPage) {
+        pagesData.push(rows.slice(i, i + linesPerPage));
+      }
+
+      const objects = [];
+      const addObj = (content) => { objects.push(content); return objects.length; };
+
+      const catalogId = addObj(''); // 1
+      const pagesId = addObj('');   // 2
+      const fontRegId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'); // 3
+      const fontBoldId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>'); // 4
+
+      const colCount = Math.max(1, headers.length);
+      const colW = Math.floor((pageW - marginX * 2) / colCount);
+      const pageIds = [];
+
+      pagesData.forEach((chunk, pIdx) => {
+        let stream = '';
+        // Header banner
+        stream += '0.06 0.16 0.29 rg 24 542 794 34 re f\n';
+        stream += `BT /F2 11 Tf 1 1 1 rg 32 561 Td (${escPdf(titleText)}) Tj ET\n`;
+        stream += `BT /F1 8 Tf 0.88 0.94 0.96 rg 32 548 Td (${escPdf(subtitleText + '  |  Page ' + (pIdx + 1) + ' of ' + pagesData.length)}) Tj ET\n`;
+
+        // Table header row
+        let y = 524;
+        stream += '0.90 0.94 0.96 rg 24 516 794 18 re f\n';
+        headers.forEach((h, ci) => {
+          const x = marginX + ci * colW;
+          const maxChars = Math.max(4, Math.floor(colW / 4.8));
+          stream += `BT /F2 7.5 Tf 0.08 0.12 0.18 rg ${x} ${y} Td (${escPdf(String(h).slice(0, maxChars))}) Tj ET\n`;
+        });
+
+        y = 502;
+        chunk.forEach((r, ri) => {
+          if (ri % 2 === 1) {
+            stream += `0.97 0.98 0.99 rg 24 ${y - 3} 794 13 re f\n`;
+          }
+          r.forEach((cell, ci) => {
+            const x = marginX + ci * colW;
+            const maxChars = Math.max(4, Math.floor(colW / 4.5));
+            stream += `BT /F1 7.2 Tf 0.1 0.1 0.1 rg ${x} ${y} Td (${escPdf(String(cell ?? '').slice(0, maxChars))}) Tj ET\n`;
+          });
+          y -= 13.5;
+        });
+
+        const contentId = addObj(`<< /Length ${stream.length} >>\nstream\n${stream}endstream`);
+        const pageId = addObj(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /Font << /F1 ${fontRegId} 0 R /F2 ${fontBoldId} 0 R >> >> /Contents ${contentId} 0 R >>`);
+        pageIds.push(pageId);
+      });
+
+      objects[catalogId - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
+      objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageIds.map(id => id + ' 0 R').join(' ')}] /Count ${pageIds.length} >>`;
+
+      let pdf = '%PDF-1.4\n';
+      const offsets = [0];
+      objects.forEach((obj, i) => {
+        offsets.push(pdf.length);
+        pdf += `${i + 1} 0 obj\n${obj}\nendobj\n`;
+      });
+      const xrefStart = pdf.length;
+      pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+      for (let i = 1; i <= objects.length; i++) {
+        pdf += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+      }
+      pdf += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+      return new Blob([pdf], { type: 'application/pdf' });
+    }
+
+    function extractTableMatrixForPdf(tableEl) {
+      const headers = [];
+      const rows = [];
+      const rowStyles = [];
+
+      const theadRows = tableEl.querySelectorAll('thead tr');
+      if (theadRows.length > 0) {
+        const lastHdr = theadRows[theadRows.length - 1];
+        lastHdr.querySelectorAll('th, td').forEach(cell => {
+          const txt = cell.innerText.replace(/\s+/g, ' ').replace(/[▲▼]/g, '').trim();
+          headers.push(txt);
+        });
+      }
+
+      const bodyRows = tableEl.querySelectorAll('tbody tr, tfoot tr');
+      bodyRows.forEach(tr => {
+        const cells = Array.from(tr.querySelectorAll('th, td'));
+        if (cells.length === 0) return;
+
+        // Handle colspan rows cleanly
+        const rowArr = [];
+        cells.forEach(cell => {
+          const span = parseInt(cell.getAttribute('colspan') || '1', 10);
+          const txt = cell.innerText.replace(/\s+/g, ' ').replace(/₹/g, 'Rs. ').trim();
+          rowArr.push(txt);
+          for (let k = 1; k < span; k++) rowArr.push('');
+        });
+
+        // Handle rowspan cells in stacked 4-row connection view by padding left columns if shorter than header
+        if (headers.length > 0 && rowArr.length < headers.length) {
+          const pad = new Array(headers.length - rowArr.length).fill('');
+          rowArr.unshift(...pad);
+        }
+
+        const cls = tr.className || '';
+        const isGrand = cls.includes('border-t-2') || cls.includes('font-extrabold');
+        const isGroup = cls.includes('bg-teal-50') || cls.includes('bg-sky-50') || cls.includes('font-bold');
+        rowStyles.push({ isGrand, isGroup });
+        rows.push(rowArr);
+      });
+
+      const cleanHeaders = headers.map(h => h.replace(/₹/g, 'Rs. '));
+      return { headers: cleanHeaders, rows, rowStyles };
+    }
+
+    window.printDashboardSection = async function(sectionId, filePrefix) {
       const targetEl = document.getElementById(sectionId);
       if (!targetEl) return;
 
-      const origTitle = document.title;
       const fyLabel = state.fy === 'ALL' ? 'All Years (FY 2019-20 to 2027-28)' : state.fy;
       const fyTag = state.fy === 'ALL' ? 'FY_2019-28_All' : state.fy.replace(/[^a-zA-Z0-9_-]/g, '_');
+      const fileName = `${filePrefix}_${fyTag}.pdf`;
 
-      // Remove any prior isolated print container
-      const prevHost = document.getElementById('print-isolated-host');
-      if (prevHost) prevHost.remove();
+      const headingEl = targetEl.querySelector('h2, h3');
+      const sectionTitle = headingEl
+        ? headingEl.innerText.replace(/\s+/g, ' ').trim()
+        : filePrefix.replace(/_/g, ' ');
+      const subTitle = `GWSD Multi-Year Water Utility Dashboard (2019-2028)  |  ${fyLabel}  |  As on ${masterData.asOn}  |  Connections: ${getFilteredConnections().length}`;
 
-      // Clone ONLY the chosen section into a dedicated top-level print host so iOS Safari prints ONLY that section
-      const host = document.createElement('div');
-      host.id = 'print-isolated-host';
-      host.className = 'bg-white';
-
-      const compactHeader = document.createElement('div');
-      compactHeader.className = 'print-isolated-header';
-      compactHeader.innerHTML = `
-        <h1>GWSD Multi-Year Water Utility Billing &amp; Consumption Dashboard (2019–2028) &bull; ${fyLabel}</h1>
-        <p>Source: ${masterData.sourceFile} &bull; As on ${masterData.asOn} &bull; Filtered Connections: ${getFilteredConnections().length}</p>
-      `;
-      host.appendChild(compactHeader);
-
-      const clone = targetEl.cloneNode(true);
-      clone.removeAttribute('id');
-      clone.classList.add('print-target-clone');
-      clone.querySelectorAll('.no-print').forEach(btn => btn.remove());
-      clone.querySelectorAll('.hidden.print\\:block').forEach(el => {
-        el.classList.remove('hidden');
-      });
-      host.appendChild(clone);
-
-      // Hide all main dashboard children inline as well so both Safari Print & Share->Create PDF isolate ONLY this section
-      const hiddenSiblings = [];
-      Array.from(document.body.children).forEach(child => {
-        if (child !== host && child.tagName !== 'SCRIPT' && child.tagName !== 'STYLE') {
-          hiddenSiblings.push({ el: child, prevDisplay: child.style.display });
-          child.style.setProperty('display', 'none', 'important');
-        }
-      });
-
-      document.body.appendChild(host);
-      document.body.classList.add('print-section-mode');
-      document.title = `${filePrefix}_${fyTag}`;
-
-      const cleanupAfterPrint = () => {
-        document.body.classList.remove('print-section-mode');
-        hiddenSiblings.forEach(item => {
-          if (item.prevDisplay) item.el.style.display = item.prevDisplay;
-          else item.el.style.removeProperty('display');
-        });
-        if (host.parentNode) host.remove();
-        document.title = origTitle;
-        window.removeEventListener('afterprint', cleanupAfterPrint);
-      };
-
-      // Only auto-cleanup on desktop afterprint (on iOS Safari, afterprint fires prematurely before Share->Print completes)
-      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      if (!isIOS) {
-        window.addEventListener('afterprint', cleanupAfterPrint);
+      const tableEl = targetEl.querySelector('table');
+      if (!tableEl) {
+        showToast('No table found in this section to export.', 'error');
+        return;
       }
 
-      // Trigger native print synchronously on tap
+      const { headers, rows, rowStyles } = extractTableMatrixForPdf(tableEl);
+      let pdfBlob = null;
+
       try {
-        window.print();
-      } catch (e) {
-        console.warn('window.print() blocked:', e);
-      }
+        if (window.jspdf && window.jspdf.jsPDF) {
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+          const pageWidth = doc.internal.pageSize.getWidth();
+          const pageHeight = doc.internal.pageSize.getHeight();
 
-      // Show floating Exit Print View control bar (hidden during actual printing via .no-print)
-      const banner = document.createElement('div');
-      banner.id = 'ios-print-guide-banner';
-      banner.className = 'no-print fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-50 bg-slate-900 text-white border border-teal-400/60 rounded-2xl shadow-2xl p-3.5 text-xs space-y-2';
-      banner.innerHTML = `
-        <div class="flex items-center justify-between gap-2">
-          <span class="font-bold text-teal-300 text-sm">Single-Section A4 Print View</span>
-          <button type="button" id="btn-exit-print-preview" class="px-3 py-1.5 rounded-lg bg-teal-400 hover:bg-teal-300 text-slate-950 font-extrabold text-xs shrink-0">Back to Dashboard</button>
-        </div>
-        <p class="text-slate-200 leading-relaxed">
-          Only this section is shown for A4 PDF export. If Safari did not open the print sheet automatically, tap <strong>Share (<span class="font-mono">↑</span>) &rarr; Print</strong> (do not tap "Options &rarr; PDF", which captures the whole page).
-        </p>
-      `;
-      host.appendChild(banner);
+          const drawHeader = () => {
+            doc.setFillColor(15, 41, 74);
+            doc.rect(10, 8, pageWidth - 20, 14, 'F');
+            doc.setTextColor(255, 255, 255);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(10.5);
+            doc.text(sectionTitle, 13, 14);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(7.8);
+            doc.setTextColor(220, 238, 242);
+            doc.text(subTitle, 13, 19.5);
+          };
 
-      const exitBtn = document.getElementById('btn-exit-print-preview');
-      if (exitBtn) {
-        exitBtn.addEventListener('click', cleanupAfterPrint);
+          const colCount = headers.length;
+          const fontSize = colCount >= 16 ? 5.8 : colCount >= 12 ? 6.6 : 7.8;
+          const cellPad = colCount >= 16 ? 1.0 : 1.6;
+
+          const colStyles = {};
+          headers.forEach((h, idx) => {
+            const hl = h.toLowerCase();
+            const isTextCol = idx <= 2 && !/conns|total|kl|mld|billed|rec|pay|var|share|apr|may|jun/.test(hl);
+            colStyles[idx] = {
+              halign: isTextCol ? 'left' : (hl.includes('conns') || hl.includes('sr') || hl.includes('comm') || hl.includes('main') ? 'center' : 'right')
+            };
+          });
+
+          doc.autoTable({
+            head: [headers],
+            body: rows,
+            startY: 24,
+            margin: { top: 24, left: 10, right: 10, bottom: 10 },
+            theme: 'grid',
+            styles: {
+              font: 'helvetica',
+              fontSize,
+              cellPadding: cellPad,
+              lineColor: [203, 213, 225],
+              lineWidth: 0.2,
+              textColor: [15, 23, 42],
+              overflow: 'linebreak'
+            },
+            headStyles: {
+              fillColor: [19, 78, 74],
+              textColor: [255, 255, 255],
+              fontStyle: 'bold',
+              halign: 'center'
+            },
+            columnStyles: colStyles,
+            didParseCell: function(data) {
+              if (data.section === 'body') {
+                const st = rowStyles[data.row.index];
+                if (st && st.isGrand) {
+                  data.cell.styles.fillColor = [226, 232, 240];
+                  data.cell.styles.fontStyle = 'bold';
+                  data.cell.styles.textColor = [2, 6, 23];
+                } else if (st && st.isGroup) {
+                  data.cell.styles.fillColor = [240, 253, 250];
+                  data.cell.styles.fontStyle = 'bold';
+                }
+              }
+            },
+            didDrawPage: function(data) {
+              drawHeader();
+              doc.setFontSize(7);
+              doc.setTextColor(100, 116, 139);
+              doc.text(`Page ${doc.internal.getNumberOfPages()}`, pageWidth - 22, pageHeight - 4);
+            }
+          });
+
+          pdfBlob = doc.output('blob');
+        } else {
+          pdfBlob = buildPureJsMinimalPdf(sectionTitle, subTitle, headers, rows);
+        }
+
+        const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
+
+        // 1. On iPhone Safari / iOS: trigger native iOS Share Sheet directly with the generated A4 PDF file!
+        if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+          await navigator.share({
+            files: [pdfFile],
+            title: sectionTitle
+          });
+          showToast(`Generated ${fileName}`, 'success');
+          return;
+        }
+
+        // 2. Desktop / browsers without file-share: trigger direct PDF download + open clean PDF viewer tab
+        const blobUrl = URL.createObjectURL(pdfBlob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
+        showToast(`Downloaded A4 PDF: ${fileName}`, 'success');
+      } catch (err) {
+        if (err && err.name === 'AbortError') return; // User closed iOS Share sheet
+        console.error('PDF generation error:', err);
+        showToast(`PDF Export Error: ${err.message}`, 'error');
       }
     };
 
