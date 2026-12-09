@@ -116,61 +116,40 @@
       }
       .rounded-2xl { border-radius: 8px !important; }
 
-      /* Bulletproof Single-Section Print Mode (Desktop + iPhone Safari) */
-      body.print-section-mode > *:not(#print-isolated-host) {
+      /* Targeted Single-Section Print Mode (Exact Laptop Print / Save as PDF Format) */
+      body.print-section-mode #kpi-cards-section {
         display: none !important;
       }
-      body.print-section-mode #print-isolated-host {
+      body.print-section-mode .tab-panel {
         display: block !important;
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #ffffff !important;
-      }
-      body.print-section-mode #print-isolated-host .print-isolated-header {
-        background: linear-gradient(90deg, #0f294a 0%, #134e4a 100%) !important;
-        color: #ffffff !important;
-        padding: 8px 12px !important;
-        border-radius: 6px 6px 0 0 !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      body.print-section-mode #print-isolated-host .print-isolated-header h1 {
-        font-size: 13px !important;
-        font-weight: 800 !important;
         margin: 0 !important;
       }
-      body.print-section-mode #print-isolated-host .print-isolated-header p {
-        font-size: 10px !important;
-        color: #e2e8f0 !important;
-        margin: 2px 0 0 0 !important;
+      body.print-section-mode .tab-panel > *:not(.print-target-section) {
+        display: none !important;
       }
-      body.print-section-mode #print-isolated-host .print-target-clone {
+      body.print-section-mode .print-target-section {
         display: block !important;
         width: 100% !important;
         margin: 0 !important;
         border: 1px solid #cbd5e1 !important;
-        border-top: 0 !important;
-        border-radius: 0 0 6px 6px !important;
-        overflow: visible !important;
       }
-      body.print-section-mode #print-isolated-host .print-target-clone > div:first-child {
-        padding: 6px 10px !important;
+      body.print-section-mode .print-target-section > div:first-child {
+        padding: 7px 12px !important;
       }
-      body.print-section-mode #print-isolated-host .print-target-clone table {
+      body.print-section-mode .print-target-section table {
         width: 100% !important;
-        font-size: 9px !important;
+        font-size: 9.5px !important;
         border-collapse: collapse !important;
       }
-      body.print-section-mode #print-isolated-host .print-target-clone th,
-      body.print-section-mode #print-isolated-host .print-target-clone td {
-        padding: 3.5px 5px !important;
+      body.print-section-mode .print-target-section th,
+      body.print-section-mode .print-target-section td {
+        padding: 4px 6px !important;
       }
-      body.print-section-mode #print-isolated-host .print-target-clone tr {
+      body.print-section-mode .print-target-section tr {
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      body.print-section-mode #print-isolated-host .print-target-clone thead {
+      body.print-section-mode .print-target-section thead {
         display: table-header-group;
       }
       footer {
@@ -217,54 +196,30 @@
           </div>
         </div>
 
-        <!-- Upload, Google Drive Link & Export Action Controls -->
-        <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 no-print w-full xl:w-auto">
-          <!-- Google Drive Remote Link Loader -->
-          <div class="flex items-center gap-1.5 bg-white/10 border border-white/20 rounded-xl p-1 w-full sm:w-auto">
-            <input id="gdrive-link-input" type="url" inputmode="url" placeholder="Paste Google Drive .xlsx link..."
-              class="flex-1 sm:w-56 md:w-64 bg-white/95 text-slate-900 placeholder-slate-400 rounded-lg px-2.5 py-1.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-300" />
-            <button id="btn-load-gdrive" type="button"
-              class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs shadow-xs transition-all">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
-              </svg>
-              <span>Load Drive</span>
-            </button>
+        <!-- File Upload & Export Action Controls -->
+        <div class="flex flex-wrap items-center gap-2 no-print w-full xl:w-auto">
+          <!-- Direct Native File Picker (Works on both iPhone Safari & Desktop/Laptop) -->
+          <div id="direct-file-picker-box" class="flex items-center justify-between gap-2 bg-white/10 border border-white/20 rounded-xl px-2.5 py-1.5 text-xs">
+            <span class="text-teal-200 font-semibold shrink-0">File:</span>
+            <input id="excel-upload-direct" type="file" aria-label="Choose Master Water Bills (.xlsx)"
+              class="text-white text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-teal-400 file:text-slate-950 hover:file:bg-teal-300 cursor-pointer max-w-[235px] sm:max-w-xs" />
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-trigger-upload" type="button"
-              class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-teal-400 hover:bg-teal-300 active:bg-teal-500 text-slate-950 font-bold text-xs sm:text-sm shadow-sm transition-all border border-teal-200 flex-1 sm:flex-initial cursor-pointer select-none">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-              </svg>
-              <span>Upload (.xlsx)</span>
-            </button>
-            <input id="excel-upload" type="file" aria-label="Upload Master Water Bills (.xlsx)"
-              style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0.01;font-size:16px;" />
+          <button id="btn-reset-master" type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-sm border border-white/20 transition-all">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Reset</span>
+          </button>
 
-            <button id="btn-reset-master" type="button"
-              class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-sm border border-white/20 transition-all">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-              </svg>
-              <span>Reset</span>
-            </button>
-
-            <button id="btn-export-excel" type="button"
-              class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm shadow-sm border border-emerald-400/40 transition-all flex-1 sm:flex-initial">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-              <span>Export (.xlsx)</span>
-            </button>
-          </div>
-          <!-- Direct Native iOS File Picker Fallback (always tappable in Safari / iOS WebViews) -->
-          <div id="ios-direct-picker-row" class="flex items-center justify-between gap-2 bg-white/10 border border-white/20 rounded-xl px-2.5 py-1.5 text-xs">
-            <span class="text-teal-200 font-semibold shrink-0">iPhone File:</span>
-            <input id="excel-upload-direct" type="file" aria-label="Choose Excel file directly"
-              class="text-white text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-teal-400 file:text-slate-950 hover:file:bg-teal-300 max-w-[230px] sm:max-w-xs" />
-          </div>
+          <button id="btn-export-excel" type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm shadow-sm border border-emerald-400/40 transition-all">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>Export (.xlsx)</span>
+          </button>
         </div>
       </div>
     </div>
@@ -1686,9 +1641,11 @@
     // TAB 1: EXECUTIVE OVERVIEW & CHARTS
     // =========================================================================
     function renderOverviewTab(conns, grandTotalKL, grandTotalBilled, daysDenom) {
+      const activeYears = getActiveYearsList();
       const wards = ['A Ward', 'B Ward', 'E Ward', 'G/South Ward', 'G/North Ward'];
       const wardStats = wards.map(w => {
         const list = conns.filter(c => c.ward === w);
+        const activeList = list.filter(c => isConnActive(c, activeYears));
         let kl = 0, b = 0, r = 0, p = 0;
         list.forEach(c => {
           const s = getConnAggregatedSeries(c);
@@ -1696,9 +1653,9 @@
         });
         return {
           ward: w,
-          count: list.length,
-          comm: list.filter(c => c.cat === 'Commercial').length,
-          dom: list.filter(c => c.cat === 'Domestic').length,
+          count: activeList.length,
+          comm: activeList.filter(c => c.cat === 'Commercial').length,
+          dom: activeList.filter(c => c.cat === 'Domestic').length,
           kl, mld: kl / daysDenom, b,
           sharePct: grandTotalBilled > 0 ? (b / grandTotalBilled) * 100 : 0,
           r, variance: b - r, p
@@ -1742,13 +1699,14 @@
       // Section B: Functional Segment & Operational Areas Table
       const calcSeg = (fn) => {
         const list = conns.filter(fn);
+        const activeList = list.filter(c => isConnActive(c, activeYears));
         let kl = 0, b = 0, r = 0, p = 0;
         list.forEach(c => {
           const s = getConnAggregatedSeries(c);
           kl += sumArr(s.kl); b += sumArr(s.b); r += sumArr(s.r); p += sumArr(s.p);
         });
         return {
-          count: list.length, kl,
+          count: activeList.length, kl,
           share: grandTotalKL > 0 ? (kl / grandTotalKL) * 100 : 0,
           mld: kl / daysDenom, b, r, variance: b - r, p
         };
@@ -1759,10 +1717,11 @@
       const opVictoria = calcSeg(c => c.seg === 'Operational Area' && c.area === 'Victoria Dock');
       const opMallet = calcSeg(c => c.seg === 'Operational Area' && c.area === 'Mallet Bndr');
       const opSassoon = calcSeg(c => c.seg === 'Operational Area' && c.area === 'Sassoon Dock');
-      const domAll = calcSeg(c => c.seg === 'Domestic');
-      const outAdmin = calcSeg(c => c.seg === 'Outside - Admin');
-      const lesseeAll = calcSeg(c => c.seg === 'Lessee');
       const outComm = calcSeg(c => c.seg === 'Outside - Commercial');
+      const outAdmin = calcSeg(c => c.seg === 'Outside - Admin');
+      const domAll = calcSeg(c => c.seg === 'Domestic');
+      const mbpaSubTotal = calcSeg(c => c.seg !== 'Lessee');
+      const lesseeAll = calcSeg(c => c.seg === 'Lessee');
       const grandAll = calcSeg(() => true);
 
       const segRows = [
@@ -1771,10 +1730,11 @@
         { label: '— Victoria Dock', d: opVictoria, indent: true },
         { label: '— Mallet Bndr', d: opMallet, indent: true },
         { label: '— Sassoon Dock', d: opSassoon, indent: true },
-        { label: 'Domestic (All Domestic Connections)', d: domAll, bold: true, bg: 'bg-sky-50/60' },
-        { label: 'Outside – Admin', d: outAdmin, bold: true },
-        { label: 'Lessee (Sub-Connections)', d: lesseeAll, bold: true },
         { label: 'Outside – Commercial', d: outComm, bold: true },
+        { label: 'Outside – Admin', d: outAdmin, bold: true },
+        { label: 'Domestic (All Domestic Connections)', d: domAll, bold: true, bg: 'bg-sky-50/60' },
+        { label: 'Sub-Total: MbPA Use', d: mbpaSubTotal, bold: true, bg: 'bg-amber-50/80 border-t border-slate-300' },
+        { label: 'Lessee (Sub-Connections)', d: lesseeAll, bold: true },
         { label: 'Grand Total', d: grandAll, grand: true }
       ];
 
@@ -2062,11 +2022,19 @@
           <thead>
             <tr class="bg-slate-100 text-slate-700 border-b border-slate-300 text-xs uppercase">
               <th class="py-2.5 px-4 font-bold sticky left-0 bg-slate-100">Classification</th>
-              <th class="py-2.5 px-3 text-center font-bold">Conns</th>
               ${yrs.map(fy => `<th class="py-2.5 px-3 text-right font-bold">${fy.replace('FY ', '')}</th>`).join('')}
               <th class="py-2.5 px-4 text-right font-extrabold bg-slate-200">8-Yr Total / Avg</th>
             </tr>
           </thead>
+        `;
+        const activeCountsByYear = yrs.map(fy => conns.filter(c => isConnActive(c, [fy])).length);
+        const avgActiveConns = Math.round(sumArr(activeCountsByYear) / yrs.length);
+        const activeConnsRow = `
+          <tr class="border-b border-emerald-200 bg-emerald-50/75 font-bold text-emerald-950">
+            <td class="py-2 px-4 sticky left-0 bg-emerald-50">Active Connections (Non COF)</td>
+            ${activeCountsByYear.map(cnt => `<td class="py-2 px-3 text-right">${fmtIN(cnt)}</td>`).join('')}
+            <td class="py-2 px-4 text-right font-extrabold bg-emerald-100/70" title="8-Year Average Active Connections">${fmtIN(avgActiveConns)}</td>
+          </tr>
         `;
         const body = groups.map(g => {
           const list = conns.filter(g.fn);
@@ -2078,13 +2046,12 @@
           return `
             <tr class="border-b border-slate-200 ${cls}">
               <td class="py-2 px-4 sticky left-0 bg-inherit ${g.indent ? 'pl-8 italic text-slate-600' : ''}">${g.label}</td>
-              <td class="py-2 px-3 text-center">${list.length}</td>
               ${vals.map(v => `<td class="py-2 px-3 text-right">${fmtM(v, state.myMetric)}</td>`).join('')}
               <td class="py-2 px-4 text-right font-extrabold bg-slate-100/80">${fmtM(agg, state.myMetric)}</td>
             </tr>
           `;
         }).join('');
-        return `${thead}<tbody>${body}</tbody>`;
+        return `${thead}<tbody>${activeConnsRow}${body}</tbody>`;
       };
 
       document.getElementById('table-multiyear-wards').innerHTML = buildMatrix([
@@ -2126,7 +2093,8 @@
       document.getElementById('matrix-com-unit').textContent = unitMap[state.matrixMetric];
       document.getElementById('matrix-tot-unit').textContent = unitMap[state.matrixMetric];
 
-      const buildMatrixHTML = (subset) => {
+      const activeYears = getActiveYearsList();
+      const buildMatrixHTML = (subset, includeActiveRow = false) => {
         const thead = `
           <thead>
             <tr class="bg-slate-100 text-slate-700 border-b border-slate-300">
@@ -2176,12 +2144,32 @@
           </tr>
         ` : '';
 
-        return `${thead}<tbody>${body}${totalRow}${mldRow}</tbody>`;
+        let activeConnsFooterRow = '';
+        if (includeActiveRow) {
+          const monthActiveCounts = mNames.map((_, i) =>
+            subset.filter(c =>
+              activeYears.some(fy => {
+                const st = String((c.yearly[fy] && c.yearly[fy].st[i]) || '').trim().toUpperCase();
+                return st && st !== '#N/A' && st !== 'COF';
+              })
+            ).length
+          );
+          const totalActiveCount = subset.filter(c => isConnActive(c, activeYears)).length;
+          activeConnsFooterRow = `
+            <tr class="bg-emerald-50/85 font-bold text-emerald-950 border-t border-emerald-200">
+              <td class="py-2 px-3 sticky left-0 bg-emerald-50">Active Connections (Non COF)</td>
+              ${monthActiveCounts.map(cnt => `<td class="py-2 px-2.5 text-right">${fmtIN(cnt)}</td>`).join('')}
+              <td class="py-2 px-3 text-right bg-emerald-100/70">${fmtIN(totalActiveCount)}</td>
+            </tr>
+          `;
+        }
+
+        return `${thead}<tbody>${body}${totalRow}${mldRow}${activeConnsFooterRow}</tbody>`;
       };
 
-      document.getElementById('table-matrix-domestic').innerHTML = buildMatrixHTML(conns.filter(c => c.cat === 'Domestic'));
-      document.getElementById('table-matrix-commercial').innerHTML = buildMatrixHTML(conns.filter(c => c.cat === 'Commercial'));
-      document.getElementById('table-matrix-total').innerHTML = buildMatrixHTML(conns);
+      document.getElementById('table-matrix-domestic').innerHTML = buildMatrixHTML(conns.filter(c => c.cat === 'Domestic'), false);
+      document.getElementById('table-matrix-commercial').innerHTML = buildMatrixHTML(conns.filter(c => c.cat === 'Commercial'), false);
+      document.getElementById('table-matrix-total').innerHTML = buildMatrixHTML(conns, true);
     }
 
     // =========================================================================
@@ -2218,9 +2206,11 @@
 
     function renderConnectionsTab(rawConns) {
       const conns = sortConnectionsList(rawConns);
-      document.getElementById('conn-table-count').textContent = conns.length;
+      const countEl = document.getElementById('conn-table-count');
+      if (countEl) countEl.textContent = conns.length;
       const table = document.getElementById('table-connections-statement');
       const mNames = masterData.monthNames;
+      const activeYears = getActiveYearsList();
 
       if (conns.length === 0) {
         table.innerHTML = `<tbody><tr><td class="p-8 text-center text-slate-500">No connections match the selected filters.</td></tr></tbody>`;
@@ -2249,21 +2239,26 @@
 
         const rows = conns.map((c, idx) => {
           const s = getConnAggregatedSeries(c);
+          const isCof = !isConnActive(c, activeYears);
           const klTot = sumArr(s.kl);
           const bTot = sumArr(s.b);
           const rTot = sumArr(s.r);
           const pTot = sumArr(s.p);
+          const metaBg = isCof ? 'bg-yellow-100' : 'bg-white';
 
-          const makeRow = (label, arr, tot, bg, txt, first = false) => `
-            <tr onclick="openConnectionModal('${c.ccn}')" class="cursor-pointer ${bg} hover:brightness-95 transition ${first ? 'border-t-2 border-slate-300' : 'border-t border-slate-200/70'}">
+          const makeRow = (label, arr, tot, defaultBg, txt, first = false) => {
+            const rowBg = isCof ? 'bg-yellow-100/90' : defaultBg;
+            return `
+            <tr onclick="openConnectionModal('${c.ccn}')" class="cursor-pointer ${rowBg} hover:brightness-95 transition ${first ? 'border-t-2 border-slate-300' : 'border-t border-slate-200/70'}">
               ${first ? `
-                <td rowspan="4" class="py-2 px-2.5 font-bold text-slate-700 align-top bg-white border-r border-slate-200">${idx + 1}</td>
-                <td rowspan="4" class="py-2 px-2.5 text-slate-600 align-top bg-white border-r border-slate-200">${c.mrb}</td>
-                <td rowspan="4" class="py-2 px-3 font-bold text-slate-900 underline decoration-dotted align-top bg-white border-r border-slate-200">${c.ccn}</td>
-                <td rowspan="4" class="py-2 px-3 font-medium text-slate-800 align-top bg-white border-r border-slate-200">${c.loc}</td>
-                <td rowspan="4" class="py-2 px-2 text-slate-600 align-top bg-white border-r border-slate-200">${c.dia}</td>
-                <td rowspan="4" class="py-2 px-2.5 align-top bg-white border-r border-slate-200">
+                <td rowspan="4" class="py-2 px-2.5 font-bold text-slate-700 align-top ${metaBg} border-r border-slate-200">${idx + 1}</td>
+                <td rowspan="4" class="py-2 px-2.5 text-slate-600 align-top ${metaBg} border-r border-slate-200">${c.mrb}</td>
+                <td rowspan="4" class="py-2 px-3 font-bold text-slate-900 underline decoration-dotted align-top ${metaBg} border-r border-slate-200">${c.ccn}</td>
+                <td rowspan="4" class="py-2 px-3 font-medium text-slate-800 align-top ${metaBg} border-r border-slate-200">${c.loc}</td>
+                <td rowspan="4" class="py-2 px-2 text-slate-600 align-top ${metaBg} border-r border-slate-200">${c.dia}</td>
+                <td rowspan="4" class="py-2 px-2.5 align-top ${metaBg} border-r border-slate-200">
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${c.cat === 'Domestic' ? 'bg-sky-100 text-sky-800' : 'bg-teal-100 text-teal-800'}">${c.seg}</span>
+                  ${isCof ? '<span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-300 text-amber-950">COF</span>' : ''}
                   <div class="text-[10px] text-slate-500 mt-1">${c.ward}</div>
                 </td>
               ` : ''}
@@ -2275,6 +2270,7 @@
               <td class="py-1.5 px-2.5 text-right ${txt} bg-black/[0.02]">${fmtIN(tot / 12)}</td>
             </tr>
           `;
+          };
 
           return (
             makeRow('Consumption (KL)', s.kl, klTot, 'bg-teal-50/40', 'text-teal-900', true) +
@@ -2309,6 +2305,7 @@
         const colTot = new Array(12).fill(0);
         const rows = conns.map((c, idx) => {
           const s = getConnAggregatedSeries(c);
+          const isCof = !isConnActive(c, activeYears);
           const vals = mNames.map((_, i) => {
             if (state.compactMetric === 'variance') return s.b[i] - s.r[i];
             if (state.compactMetric === 'consumption') return s.kl[i];
@@ -2318,16 +2315,16 @@
           });
           vals.forEach((v, i) => colTot[i] += v);
           return `
-            <tr onclick="openConnectionModal('${c.ccn}')" class="cursor-pointer border-b border-slate-200 hover:bg-teal-50/50 transition">
+            <tr onclick="openConnectionModal('${c.ccn}')" class="cursor-pointer border-b border-slate-200 ${isCof ? 'bg-yellow-100 hover:bg-yellow-200/70' : 'hover:bg-teal-50/50'} transition">
               <td class="py-2 px-2.5 font-semibold text-slate-600">${idx + 1}</td>
               <td class="py-2 px-2.5 text-slate-600">${c.mrb}</td>
               <td class="py-2 px-3 font-bold text-slate-900 underline decoration-dotted">${c.ccn}</td>
               <td class="py-2 px-3 font-medium text-slate-800">${c.loc}</td>
-              <td class="py-2 px-2.5 text-[11px] text-slate-600">${c.ward} &bull; ${c.seg}</td>
+              <td class="py-2 px-2.5 text-[11px] text-slate-600">${c.ward} &bull; ${c.seg} ${isCof ? '<span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-300 text-amber-950">COF</span>' : ''}</td>
               ${s.isAnnualOnly
                 ? `<td colspan="12" class="py-2 px-3 text-right italic text-slate-500">Annual Total (${state.fy}): ${fmtIN(sumArr(vals))}</td>`
                 : vals.map(v => `<td class="py-2 px-2 text-right ${state.compactMetric === 'variance' && v !== 0 ? 'text-amber-700 font-bold' : ''}">${fmtIN(v)}</td>`).join('')}
-              <td class="py-2 px-3 text-right font-extrabold bg-slate-50 text-slate-950">${fmtIN(sumArr(vals))}</td>
+              <td class="py-2 px-3 text-right font-extrabold ${isCof ? 'bg-yellow-200/60' : 'bg-slate-50'} text-slate-950">${fmtIN(sumArr(vals))}</td>
             </tr>
           `;
         }).join('');
@@ -2357,6 +2354,7 @@
         `;
         const colTot = new Array(yrs.length).fill(0);
         const rows = conns.map((c, idx) => {
+          const isCof = !isConnActive(c, activeYears);
           const vals = yrs.map((fy, yi) => {
             const yObj = c.yearly[fy];
             let v = 0;
@@ -2369,13 +2367,13 @@
             return v;
           });
           return `
-            <tr onclick="openConnectionModal('${c.ccn}')" class="cursor-pointer border-b border-slate-200 hover:bg-teal-50/50 transition">
+            <tr onclick="openConnectionModal('${c.ccn}')" class="cursor-pointer border-b border-slate-200 ${isCof ? 'bg-yellow-100 hover:bg-yellow-200/70' : 'hover:bg-teal-50/50'} transition">
               <td class="py-2 px-2.5 font-semibold text-slate-600">${idx + 1}</td>
               <td class="py-2 px-3 font-bold text-slate-900 underline decoration-dotted">${c.ccn}</td>
               <td class="py-2 px-3 font-medium text-slate-800">${c.loc} <span class="text-slate-400">(${c.mrb})</span></td>
-              <td class="py-2 px-2.5 text-[11px] text-slate-600">${c.ward} &bull; ${c.seg}</td>
+              <td class="py-2 px-2.5 text-[11px] text-slate-600">${c.ward} &bull; ${c.seg} ${isCof ? '<span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-300 text-amber-950">COF</span>' : ''}</td>
               ${vals.map(v => `<td class="py-2 px-2.5 text-right">${fmtIN(v)}</td>`).join('')}
-              <td class="py-2 px-3 text-right font-extrabold bg-slate-50 text-slate-950">${fmtIN(sumArr(vals))}</td>
+              <td class="py-2 px-3 text-right font-extrabold ${isCof ? 'bg-yellow-200/60' : 'bg-slate-50'} text-slate-950">${fmtIN(sumArr(vals))}</td>
             </tr>
           `;
         }).join('');
@@ -2819,10 +2817,155 @@
     };
 
     // =========================================================================
-    // 5B. DIRECT SECTION-WISE A4 PDF GENERATOR (IPHONE SAFARI + DESKTOP)
+    // 5B. DIRECT SECTION-WISE A4 PDF GENERATOR (EXACT LAPTOP PRINT FORMAT)
     // =========================================================================
+    function parseCssColorToRgb(cssColor, fallbackRgb = [255, 255, 255]) {
+      if (!cssColor) return fallbackRgb;
+      const m = String(cssColor).match(/rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)/i);
+      if (!m) return fallbackRgb;
+      const r = parseFloat(m[1]);
+      const g = parseFloat(m[2]);
+      const b = parseFloat(m[3]);
+      const a = m[4] !== undefined ? parseFloat(m[4]) : 1;
+      if (a <= 0.01) return fallbackRgb;
+      // Alpha-composite over white (#ffffff) so Tailwind /40, /60, /70, /80 shades match laptop print identically
+      return [
+        Math.round(r * a + 255 * (1 - a)),
+        Math.round(g * a + 255 * (1 - a)),
+        Math.round(b * a + 255 * (1 - a))
+      ];
+    }
+
+    function extractStyledTableSnapshot(targetEl) {
+      // Clone target section into an offscreen 1160px desktop container so column widths and Tailwind shades
+      // resolve identically to laptop A4 Landscape print (GWSD_Water_Management_4.html)
+      const host = document.createElement('div');
+      host.style.cssText = 'position:fixed;left:-12000px;top:0;width:1160px;background:#ffffff;z-index:-1;pointer-events:none;';
+      const clone = targetEl.cloneNode(true);
+      clone.querySelectorAll('.no-print, button').forEach(el => el.remove());
+      clone.querySelectorAll('.overflow-x-auto').forEach(el => {
+        el.style.overflow = 'visible';
+        el.style.maxHeight = 'none';
+      });
+      const cloneTable = clone.querySelector('table');
+      if (cloneTable) {
+        cloneTable.style.width = '100%';
+        cloneTable.style.tableLayout = 'auto';
+        cloneTable.style.borderCollapse = 'collapse';
+        cloneTable.style.fontSize = '9.5px';
+        cloneTable.querySelectorAll('th, td').forEach(cell => {
+          cell.style.padding = '4px 6px';
+        });
+      }
+      host.appendChild(clone);
+      document.body.appendChild(host);
+
+      try {
+        // Detect section banner background color (#0f294a, #134e4a, #881337, #1e293b)
+        let bannerRgb = [15, 41, 74];
+        const bannerDiv = clone.querySelector('div');
+        if (bannerDiv) {
+          const bStyle = window.getComputedStyle(bannerDiv);
+          const bg = parseCssColorToRgb(bStyle.backgroundColor, null);
+          if (bg && !(bg[0] === 255 && bg[1] === 255 && bg[2] === 255)) {
+            bannerRgb = bg;
+          }
+        }
+
+        const theadRows = Array.from(cloneTable.querySelectorAll('thead tr'));
+        const lastHdrTr = theadRows[theadRows.length - 1];
+        const hdrCells = lastHdrTr ? Array.from(lastHdrTr.querySelectorAll('th, td')) : [];
+
+        // Measure exact rendered desktop column widths
+        const rawWidths = hdrCells.map(c => Math.max(18, c.getBoundingClientRect().width));
+        const totalRawW = rawWidths.reduce((a, b) => a + b, 0) || 1;
+        const printableW = 277; // A4 Landscape 297mm - 2*10mm margins
+        const colWidthsMm = rawWidths.map(w => (w / totalRawW) * printableW);
+
+        // Extract header styling
+        const headerFillRgb = hdrCells[0]
+          ? parseCssColorToRgb(window.getComputedStyle(hdrCells[0]).backgroundColor, [241, 245, 249])
+          : [241, 245, 249];
+        const headerTextRgb = hdrCells[0]
+          ? parseCssColorToRgb(window.getComputedStyle(hdrCells[0]).color, [51, 65, 85])
+          : [51, 65, 85];
+
+        const headers = hdrCells.map((cell, idx) => {
+          const cs = window.getComputedStyle(cell);
+          const fill = parseCssColorToRgb(cs.backgroundColor, headerFillRgb);
+          const txtCol = parseCssColorToRgb(cs.color, headerTextRgb);
+          const align = cs.textAlign === 'right' ? 'right' : (cs.textAlign === 'center' ? 'center' : 'left');
+          const content = cell.innerText.replace(/\s+/g, ' ').replace(/[▲▼]/g, '').replace(/₹/g, 'Rs.').trim();
+          return {
+            content,
+            styles: {
+              fillColor: fill,
+              textColor: txtCol,
+              fontStyle: 'bold',
+              halign: align
+            }
+          };
+        });
+
+        // Extract body + tfoot rows preserving exact cell RGB shades, borders, font weights & rowSpans
+        const bodyRows = Array.from(cloneTable.querySelectorAll('tbody tr, tfoot tr'));
+        const styledRows = [];
+
+        bodyRows.forEach(tr => {
+          const trStyle = window.getComputedStyle(tr);
+          const trBg = parseCssColorToRgb(trStyle.backgroundColor, [255, 255, 255]);
+          const trColor = parseCssColorToRgb(trStyle.color, [15, 23, 42]);
+          const trBold = parseInt(trStyle.fontWeight || '400', 10) >= 600;
+          const isGrandBorder = (tr.className || '').includes('border-t-2');
+
+          const cells = Array.from(tr.querySelectorAll('th, td'));
+          if (cells.length === 0) return;
+
+          const rowCells = [];
+          cells.forEach(cell => {
+            const cs = window.getComputedStyle(cell);
+            const cellBg = parseCssColorToRgb(cs.backgroundColor, trBg);
+            const cellColor = parseCssColorToRgb(cs.color, trColor);
+            const isBold = trBold || parseInt(cs.fontWeight || '400', 10) >= 600;
+            const isItalic = cs.fontStyle === 'italic' || (cell.className || '').includes('italic');
+            const fontStyle = isBold && isItalic ? 'bolditalic' : (isBold ? 'bold' : (isItalic ? 'italic' : 'normal'));
+            const align = cs.textAlign === 'right' ? 'right' : (cs.textAlign === 'center' ? 'center' : 'left');
+            const padLeft = parseFloat(cs.paddingLeft || '6');
+            const colSpan = parseInt(cell.getAttribute('colspan') || '1', 10);
+            const rowSpan = parseInt(cell.getAttribute('rowspan') || '1', 10);
+
+            const txt = cell.innerText.replace(/\s+/g, ' ').replace(/₹/g, 'Rs.').trim();
+            const cellObj = {
+              content: txt,
+              colSpan,
+              rowSpan,
+              styles: {
+                fillColor: cellBg,
+                textColor: cellColor,
+                fontStyle,
+                halign: align,
+                cellPadding: {
+                  top: 1.3,
+                  bottom: 1.3,
+                  left: padLeft >= 24 ? 5.0 : 1.6,
+                  right: 1.6
+                },
+                lineWidth: isGrandBorder ? { top: 0.45, bottom: 0.25, left: 0.15, right: 0.15 } : 0.15,
+                lineColor: isGrandBorder ? [30, 41, 59] : [203, 213, 225]
+              }
+            };
+            rowCells.push(cellObj);
+          });
+          styledRows.push(rowCells);
+        });
+
+        return { bannerRgb, headers, styledRows, colWidthsMm };
+      } finally {
+        host.remove();
+      }
+    }
+
     function buildPureJsMinimalPdf(titleText, subtitleText, headers, rows) {
-      // Zero-dependency fallback A4 Landscape PDF generator if CDN jsPDF is offline
       const escPdf = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)').replace(/[^\x20-\x7E]/g, ' ');
       const pageW = 842, pageH = 595, marginX = 28;
       const linesPerPage = 34;
@@ -2830,48 +2973,38 @@
       for (let i = 0; i < Math.max(1, rows.length); i += linesPerPage) {
         pagesData.push(rows.slice(i, i + linesPerPage));
       }
-
       const objects = [];
       const addObj = (content) => { objects.push(content); return objects.length; };
-
-      const catalogId = addObj(''); // 1
-      const pagesId = addObj('');   // 2
-      const fontRegId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'); // 3
-      const fontBoldId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>'); // 4
-
+      const catalogId = addObj('');
+      const pagesId = addObj('');
+      const fontRegId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+      const fontBoldId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>');
       const colCount = Math.max(1, headers.length);
       const colW = Math.floor((pageW - marginX * 2) / colCount);
       const pageIds = [];
 
       pagesData.forEach((chunk, pIdx) => {
-        let stream = '';
-        // Header banner
-        stream += '0.06 0.16 0.29 rg 24 542 794 34 re f\n';
+        let stream = '0.06 0.16 0.29 rg 24 542 794 34 re f\n';
         stream += `BT /F2 11 Tf 1 1 1 rg 32 561 Td (${escPdf(titleText)}) Tj ET\n`;
         stream += `BT /F1 8 Tf 0.88 0.94 0.96 rg 32 548 Td (${escPdf(subtitleText + '  |  Page ' + (pIdx + 1) + ' of ' + pagesData.length)}) Tj ET\n`;
-
-        // Table header row
         let y = 524;
-        stream += '0.90 0.94 0.96 rg 24 516 794 18 re f\n';
+        stream += '0.94 0.96 0.98 rg 24 516 794 18 re f\n';
         headers.forEach((h, ci) => {
           const x = marginX + ci * colW;
           const maxChars = Math.max(4, Math.floor(colW / 4.8));
-          stream += `BT /F2 7.5 Tf 0.08 0.12 0.18 rg ${x} ${y} Td (${escPdf(String(h).slice(0, maxChars))}) Tj ET\n`;
+          stream += `BT /F2 7.5 Tf 0.08 0.12 0.18 rg ${x} ${y} Td (${escPdf(String(h.content || h).slice(0, maxChars))}) Tj ET\n`;
         });
-
         y = 502;
         chunk.forEach((r, ri) => {
-          if (ri % 2 === 1) {
-            stream += `0.97 0.98 0.99 rg 24 ${y - 3} 794 13 re f\n`;
-          }
+          if (ri % 2 === 1) stream += `0.97 0.98 0.99 rg 24 ${y - 3} 794 13 re f\n`;
           r.forEach((cell, ci) => {
             const x = marginX + ci * colW;
             const maxChars = Math.max(4, Math.floor(colW / 4.5));
-            stream += `BT /F1 7.2 Tf 0.1 0.1 0.1 rg ${x} ${y} Td (${escPdf(String(cell ?? '').slice(0, maxChars))}) Tj ET\n`;
+            const txt = typeof cell === 'object' ? cell.content : cell;
+            stream += `BT /F1 7.2 Tf 0.1 0.1 0.1 rg ${x} ${y} Td (${escPdf(String(txt ?? '').slice(0, maxChars))}) Tj ET\n`;
           });
           y -= 13.5;
         });
-
         const contentId = addObj(`<< /Length ${stream.length} >>\nstream\n${stream}endstream`);
         const pageId = addObj(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /Font << /F1 ${fontRegId} 0 R /F2 ${fontBoldId} 0 R >> >> /Contents ${contentId} 0 R >>`);
         pageIds.push(pageId);
@@ -2879,7 +3012,6 @@
 
       objects[catalogId - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
       objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageIds.map(id => id + ' 0 R').join(' ')}] /Count ${pageIds.length} >>`;
-
       let pdf = '%PDF-1.4\n';
       const offsets = [0];
       objects.forEach((obj, i) => {
@@ -2888,71 +3020,58 @@
       });
       const xrefStart = pdf.length;
       pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
-      for (let i = 1; i <= objects.length; i++) {
-        pdf += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
-      }
+      for (let i = 1; i <= objects.length; i++) pdf += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
       pdf += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
       return new Blob([pdf], { type: 'application/pdf' });
-    }
-
-    function extractTableMatrixForPdf(tableEl) {
-      const headers = [];
-      const rows = [];
-      const rowStyles = [];
-
-      const theadRows = tableEl.querySelectorAll('thead tr');
-      if (theadRows.length > 0) {
-        const lastHdr = theadRows[theadRows.length - 1];
-        lastHdr.querySelectorAll('th, td').forEach(cell => {
-          const txt = cell.innerText.replace(/\s+/g, ' ').replace(/[▲▼]/g, '').trim();
-          headers.push(txt);
-        });
-      }
-
-      const bodyRows = tableEl.querySelectorAll('tbody tr, tfoot tr');
-      bodyRows.forEach(tr => {
-        const cells = Array.from(tr.querySelectorAll('th, td'));
-        if (cells.length === 0) return;
-
-        // Handle colspan rows cleanly
-        const rowArr = [];
-        cells.forEach(cell => {
-          const span = parseInt(cell.getAttribute('colspan') || '1', 10);
-          const txt = cell.innerText.replace(/\s+/g, ' ').replace(/₹/g, 'Rs. ').trim();
-          rowArr.push(txt);
-          for (let k = 1; k < span; k++) rowArr.push('');
-        });
-
-        // Handle rowspan cells in stacked 4-row connection view by padding left columns if shorter than header
-        if (headers.length > 0 && rowArr.length < headers.length) {
-          const pad = new Array(headers.length - rowArr.length).fill('');
-          rowArr.unshift(...pad);
-        }
-
-        const cls = tr.className || '';
-        const isGrand = cls.includes('border-t-2') || cls.includes('font-extrabold');
-        const isGroup = cls.includes('bg-teal-50') || cls.includes('bg-sky-50') || cls.includes('font-bold');
-        rowStyles.push({ isGrand, isGroup });
-        rows.push(rowArr);
-      });
-
-      const cleanHeaders = headers.map(h => h.replace(/₹/g, 'Rs. '));
-      return { headers: cleanHeaders, rows, rowStyles };
     }
 
     window.printDashboardSection = async function(sectionId, filePrefix) {
       const targetEl = document.getElementById(sectionId);
       if (!targetEl) return;
 
+      const isMobileOrIos = /iPad|iPhone|iPod|Android/i.test(navigator.userAgent || '') ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      // 1. On Laptop / Desktop: use exact native browser Print / Save as PDF layout (A4 Landscape)
+      if (!isMobileOrIos) {
+        const origTitle = document.title;
+        const fyTag = state.fy === 'ALL' ? 'FY_2019-28_All' : state.fy.replace(/[^a-zA-Z0-9_-]/g, '_');
+
+        document.querySelectorAll('.print-target-section').forEach(el => el.classList.remove('print-target-section'));
+        targetEl.classList.add('print-target-section');
+        document.body.classList.add('print-section-mode');
+        document.title = `${filePrefix}_${fyTag}`;
+
+        const cleanupAfterPrint = () => {
+          document.body.classList.remove('print-section-mode');
+          targetEl.classList.remove('print-target-section');
+          document.title = origTitle;
+          window.removeEventListener('afterprint', cleanupAfterPrint);
+        };
+
+        window.addEventListener('afterprint', cleanupAfterPrint);
+        setTimeout(() => {
+          window.print();
+          setTimeout(cleanupAfterPrint, 1200);
+        }, 100);
+        return;
+      }
+
+      // 2. On iPhone / iPad / Mobile: generate A4 Landscape PDF matching laptop print & open Share Sheet
       const fyLabel = state.fy === 'ALL' ? 'All Years (FY 2019-20 to 2027-28)' : state.fy;
       const fyTag = state.fy === 'ALL' ? 'FY_2019-28_All' : state.fy.replace(/[^a-zA-Z0-9_-]/g, '_');
       const fileName = `${filePrefix}_${fyTag}.pdf`;
 
       const headingEl = targetEl.querySelector('h2, h3');
+      const subHeadingEl = targetEl.querySelector('p');
       const sectionTitle = headingEl
         ? headingEl.innerText.replace(/\s+/g, ' ').trim()
         : filePrefix.replace(/_/g, ' ');
-      const subTitle = `GWSD Multi-Year Water Utility Dashboard (2019-2028)  |  ${fyLabel}  |  As on ${masterData.asOn}  |  Connections: ${getFilteredConnections().length}`;
+      const sectionSubTitle = subHeadingEl
+        ? subHeadingEl.innerText.replace(/\s+/g, ' ').trim()
+        : '';
+      const topBannerTitle = `GWSD Multi-Year Water Utility Billing & Consumption Dashboard (2019-2028)  [${fyLabel}]`;
+      const topBannerSub = `${masterData.sourceFile}  |  As on ${masterData.asOn}  |  ${masterData.connections.length} Connections  |  ${masterData.years.length} Financial Years`;
 
       const tableEl = targetEl.querySelector('table');
       if (!tableEl) {
@@ -2960,93 +3079,99 @@
         return;
       }
 
-      const { headers, rows, rowStyles } = extractTableMatrixForPdf(tableEl);
+      const { bannerRgb, headers, styledRows, colWidthsMm } = extractStyledTableSnapshot(targetEl);
       let pdfBlob = null;
 
       try {
         if (window.jspdf && window.jspdf.jsPDF) {
           const { jsPDF } = window.jspdf;
           const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-          const pageWidth = doc.internal.pageSize.getWidth();
-          const pageHeight = doc.internal.pageSize.getHeight();
+          const pageWidth = doc.internal.pageSize.getWidth();   // 297mm
+          const pageHeight = doc.internal.pageSize.getHeight(); // 210mm
+          const marginX = 10;
+          const contentW = pageWidth - marginX * 2;             // 277mm
 
-          const drawHeader = () => {
+          const drawLaptopPrintHeader = () => {
             doc.setFillColor(15, 41, 74);
-            doc.rect(10, 8, pageWidth - 20, 14, 'F');
+            doc.rect(marginX, 7, contentW * 0.55, 11.5, 'F');
+            doc.setFillColor(19, 78, 74);
+            doc.rect(marginX + contentW * 0.55, 7, contentW * 0.45, 11.5, 'F');
+
             doc.setTextColor(255, 255, 255);
             doc.setFont('helvetica', 'bold');
-            doc.setFontSize(10.5);
-            doc.text(sectionTitle, 13, 14);
+            doc.setFontSize(9.5);
+            doc.text(topBannerTitle, marginX + 3, 12);
             doc.setFont('helvetica', 'normal');
-            doc.setFontSize(7.8);
-            doc.setTextColor(220, 238, 242);
-            doc.text(subTitle, 13, 19.5);
+            doc.setFontSize(7.2);
+            doc.setTextColor(226, 232, 240);
+            doc.text(topBannerSub, marginX + 3, 16.5);
+
+            const secBarH = sectionSubTitle ? 10.5 : 7.5;
+            doc.setFillColor(bannerRgb[0], bannerRgb[1], bannerRgb[2]);
+            doc.rect(marginX, 19.5, contentW, secBarH, 'F');
+            doc.setTextColor(255, 255, 255);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8.8);
+            doc.text(sectionTitle, marginX + 3, 24);
+            if (sectionSubTitle) {
+              doc.setFont('helvetica', 'normal');
+              doc.setFontSize(6.8);
+              doc.setTextColor(203, 213, 225);
+              doc.text(sectionSubTitle, marginX + 3, 28.2);
+            }
           };
 
+          const startYPos = sectionSubTitle ? 30 : 27;
           const colCount = headers.length;
-          const fontSize = colCount >= 16 ? 5.8 : colCount >= 12 ? 6.6 : 7.8;
-          const cellPad = colCount >= 16 ? 1.0 : 1.6;
+          const fontSize = colCount >= 18 ? 5.6 : colCount >= 13 ? 6.4 : 7.6;
 
-          const colStyles = {};
-          headers.forEach((h, idx) => {
-            const hl = h.toLowerCase();
-            const isTextCol = idx <= 2 && !/conns|total|kl|mld|billed|rec|pay|var|share|apr|may|jun/.test(hl);
-            colStyles[idx] = {
-              halign: isTextCol ? 'left' : (hl.includes('conns') || hl.includes('sr') || hl.includes('comm') || hl.includes('main') ? 'center' : 'right')
-            };
+          const columnStyles = {};
+          colWidthsMm.forEach((wMm, idx) => {
+            columnStyles[idx] = { cellWidth: wMm };
           });
 
           doc.autoTable({
             head: [headers],
-            body: rows,
-            startY: 24,
-            margin: { top: 24, left: 10, right: 10, bottom: 10 },
+            body: styledRows,
+            startY: startYPos,
+            margin: { top: startYPos, left: marginX, right: marginX, bottom: 10 },
+            tableWidth: contentW,
             theme: 'grid',
             styles: {
               font: 'helvetica',
               fontSize,
-              cellPadding: cellPad,
               lineColor: [203, 213, 225],
-              lineWidth: 0.2,
+              lineWidth: 0.15,
               textColor: [15, 23, 42],
+              valign: 'middle',
               overflow: 'linebreak'
             },
             headStyles: {
-              fillColor: [19, 78, 74],
-              textColor: [255, 255, 255],
               fontStyle: 'bold',
-              halign: 'center'
+              lineWidth: 0.2,
+              lineColor: [203, 213, 225],
+              cellPadding: { top: 1.6, bottom: 1.6, left: 1.6, right: 1.6 }
             },
-            columnStyles: colStyles,
-            didParseCell: function(data) {
-              if (data.section === 'body') {
-                const st = rowStyles[data.row.index];
-                if (st && st.isGrand) {
-                  data.cell.styles.fillColor = [226, 232, 240];
-                  data.cell.styles.fontStyle = 'bold';
-                  data.cell.styles.textColor = [2, 6, 23];
-                } else if (st && st.isGroup) {
-                  data.cell.styles.fillColor = [240, 253, 250];
-                  data.cell.styles.fontStyle = 'bold';
-                }
-              }
-            },
-            didDrawPage: function(data) {
-              drawHeader();
-              doc.setFontSize(7);
+            columnStyles,
+            didDrawPage: function() {
+              drawLaptopPrintHeader();
+              doc.setFont('helvetica', 'normal');
+              doc.setFontSize(6.5);
               doc.setTextColor(100, 116, 139);
-              doc.text(`Page ${doc.internal.getNumberOfPages()}`, pageWidth - 22, pageHeight - 4);
+              doc.text(
+                `GWSD Multi-Year Water Utility Dashboard (2019-2028)  |  Page ${doc.internal.getNumberOfPages()}`,
+                marginX,
+                pageHeight - 4
+              );
             }
           });
 
           pdfBlob = doc.output('blob');
         } else {
-          pdfBlob = buildPureJsMinimalPdf(sectionTitle, subTitle, headers, rows);
+          pdfBlob = buildPureJsMinimalPdf(sectionTitle, topBannerSub, headers, styledRows);
         }
 
         const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
-
-        // 1. On iPhone Safari / iOS: trigger native iOS Share Sheet directly with the generated A4 PDF file!
         if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
           await navigator.share({
             files: [pdfFile],
@@ -3056,7 +3181,6 @@
           return;
         }
 
-        // 2. Desktop / browsers without file-share: trigger direct PDF download + open clean PDF viewer tab
         const blobUrl = URL.createObjectURL(pdfBlob);
         const a = document.createElement('a');
         a.href = blobUrl;
@@ -3064,10 +3188,10 @@
         document.body.appendChild(a);
         a.click();
         a.remove();
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
-        showToast(`Downloaded A4 PDF: ${fileName}`, 'success');
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 20000);
+        showToast(`Saved A4 PDF: ${fileName}`, 'success');
       } catch (err) {
-        if (err && err.name === 'AbortError') return; // User closed iOS Share sheet
+        if (err && err.name === 'AbortError') return;
         console.error('PDF generation error:', err);
         showToast(`PDF Export Error: ${err.message}`, 'error');
       }
@@ -3182,11 +3306,13 @@
           ['', '', '', '', '', '', '', ''],
           ['Classification / Segment', 'Connections', 'Consumption (KL)', 'Daily MLD', 'BMC Billed (₹)', 'Recommended (₹)', 'Variance (₹)', 'Payment Received (₹)']
         ];
+        const exportActiveYears = getActiveYearsList();
         const addGroup = (label, fn) => {
           const list = conns.filter(fn);
+          const activeList = list.filter(c => isConnActive(c, exportActiveYears));
           let kl = 0, b = 0, r = 0, p = 0;
           list.forEach(c => { const s = getConnAggregatedSeries(c); kl += sumArr(s.kl); b += sumArr(s.b); r += sumArr(s.r); p += sumArr(s.p); });
-          wsRows.push([label, list.length, kl, +(kl / daysDenom).toFixed(2), b, r, b - r, p]);
+          wsRows.push([label, activeList.length, kl, +(kl / daysDenom).toFixed(2), b, r, b - r, p]);
         };
         ['A Ward', 'B Ward', 'E Ward', 'G/South Ward', 'G/North Ward'].forEach(w => addGroup(w, c => c.ward === w));
         wsRows.push(['', '', '', '', '', '', '', '']);
@@ -3195,10 +3321,11 @@
         addGroup('  — Victoria Dock', c => c.seg === 'Operational Area' && c.area === 'Victoria Dock');
         addGroup('  — Mallet Bndr', c => c.seg === 'Operational Area' && c.area === 'Mallet Bndr');
         addGroup('  — Sassoon Dock', c => c.seg === 'Operational Area' && c.area === 'Sassoon Dock');
-        addGroup('Domestic (All Domestic Connections)', c => c.seg === 'Domestic');
-        addGroup('Outside – Admin', c => c.seg === 'Outside - Admin');
-        addGroup('Lessee (Sub-Connections)', c => c.seg === 'Lessee');
         addGroup('Outside – Commercial', c => c.seg === 'Outside - Commercial');
+        addGroup('Outside – Admin', c => c.seg === 'Outside - Admin');
+        addGroup('Domestic (All Domestic Connections)', c => c.seg === 'Domestic');
+        addGroup('Sub-Total: MbPA Use', c => c.seg !== 'Lessee');
+        addGroup('Lessee (Sub-Connections)', c => c.seg === 'Lessee');
         addGroup('Grand Total', () => true);
 
         const ws2 = XLSX.utils.aoa_to_sheet(wsRows);
@@ -3307,96 +3434,8 @@
     }
 
     // =========================================================================
-    // 7. GOOGLE DRIVE REMOTE LOADER, UPLOAD HANDLER & DOM INITIALIZATION
+    // 7. FILE UPLOAD HANDLER & DOM INITIALIZATION
     // =========================================================================
-    const GDRIVE_STORAGE_KEY = 'gwsd_master_gdrive_url_v1';
-
-    function extractGoogleDriveFileId(rawUrl) {
-      const s = String(rawUrl || '').trim();
-      if (!s) return null;
-      const m1 = s.match(/\/(?:file|spreadsheets)\/d\/([a-zA-Z0-9_-]{15,})/);
-      if (m1) return m1[1];
-      const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
-      if (m2) return m2[1];
-      if (/^[a-zA-Z0-9_-]{20,}$/.test(s)) return s;
-      return null;
-    }
-
-    async function loadFromGoogleDriveUrl(rawUrl, isAutoLoad = false) {
-      if (typeof XLSX === 'undefined') {
-        showToast('Excel parser library (SheetJS) failed to load. Please check your internet connection.', 'error');
-        return;
-      }
-      const trimmed = String(rawUrl || '').trim();
-      if (!trimmed) {
-        if (!isAutoLoad) showToast('Please paste a Google Drive share link for Master Water Bills (.xlsx).', 'error');
-        return;
-      }
-
-      const fileId = extractGoogleDriveFileId(trimmed);
-      if (!fileId) {
-        showToast('Invalid Google Drive link. Please paste a valid Google Drive file share URL.', 'error');
-        return;
-      }
-
-      const btn = document.getElementById('btn-load-gdrive');
-      const origBtnHtml = btn ? btn.innerHTML : '';
-      if (btn) {
-        btn.disabled = true;
-        btn.innerHTML = '<span>Loading...</span>';
-      }
-
-      const directDownloadUrl = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(fileId)}`;
-      const googleUserContentUrl = `https://drive.usercontent.google.com/download?id=${encodeURIComponent(fileId)}&export=download&confirm=t`;
-      const corsProxyUrl = `https://corsproxy.io/?${encodeURIComponent(directDownloadUrl)}`;
-
-      const candidateUrls = [googleUserContentUrl, directDownloadUrl, corsProxyUrl];
-      let arrayBuffer = null;
-      let lastError = null;
-
-      try {
-        for (const url of candidateUrls) {
-          try {
-            const resp = await fetch(url, { mode: 'cors', credentials: 'omit' });
-            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-            const buf = await resp.arrayBuffer();
-            const headerBytes = new Uint8Array(buf.slice(0, 4));
-            const isXlsxZip = headerBytes[0] === 0x50 && headerBytes[1] === 0x4B;
-            const isXlsOle = headerBytes[0] === 0xD0 && headerBytes[1] === 0xCF;
-            if (!isXlsxZip && !isXlsOle) {
-              throw new Error('Drive returned an HTML login/permission page instead of the .xlsx file. Ensure link sharing is set to "Anyone with the link can view".');
-            }
-            arrayBuffer = buf;
-            break;
-          } catch (e) {
-            lastError = e;
-          }
-        }
-
-        if (!arrayBuffer) {
-          throw lastError || new Error('Could not download file from Google Drive.');
-        }
-
-        const wb = XLSX.read(new Uint8Array(arrayBuffer), { type: 'array' });
-        const parsed = parseMasterWorkbook(wb, 'Master Water Bills (Google Drive).xlsx');
-        masterData = parsed;
-        if (!masterData.years.includes(state.fy) && state.fy !== 'ALL') {
-          state.fy = masterData.years[masterData.years.length - 1];
-        }
-        try { localStorage.setItem(GDRIVE_STORAGE_KEY, trimmed); } catch (_) {}
-        populateYearControls();
-        renderAll();
-        showToast(`Synced from Google Drive (${parsed.connections.length} connections • A Ward Col BP & Col BU linked)`, 'success');
-      } catch (err) {
-        console.error('Google Drive load error:', err);
-        showToast(`Drive Load Failed: ${err.message}`, 'error');
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.innerHTML = origBtnHtml;
-        }
-      }
-    }
     function handleUpload(file) {
       if (!file) return;
       showToast(`Reading "${file.name}"...`, 'info');
@@ -3429,43 +3468,19 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      // 1. Register Upload Button + Hidden & Direct File Inputs FIRST so iOS Safari always responds
-      const fileInput = document.getElementById('excel-upload');
+      // Register Direct Native File Picker (works identically on Laptop & iPhone Safari)
       const fileInputDirect = document.getElementById('excel-upload-direct');
-      const triggerUploadBtn = document.getElementById('btn-trigger-upload');
-
-      const onFileChosen = (e) => {
-        const files = e.target && e.target.files;
-        if (files && files[0]) {
-          const chosenFile = files[0];
-          handleUpload(chosenFile);
-          setTimeout(() => { try { e.target.value = ''; } catch (_) {} }, 800);
-        }
-      };
-
-      if (fileInput) fileInput.addEventListener('change', onFileChosen);
-      if (fileInputDirect) fileInputDirect.addEventListener('change', onFileChosen);
-      if (triggerUploadBtn && fileInput) {
-        triggerUploadBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          fileInput.click();
-        });
-      }
-
-      // 2. Google Drive Link Loader
-      const gdriveInput = document.getElementById('gdrive-link-input');
-      const gdriveBtn = document.getElementById('btn-load-gdrive');
-      if (gdriveBtn && gdriveInput) {
-        gdriveBtn.addEventListener('click', () => loadFromGoogleDriveUrl(gdriveInput.value, false));
-        gdriveInput.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            loadFromGoogleDriveUrl(gdriveInput.value, false);
+      if (fileInputDirect) {
+        fileInputDirect.addEventListener('change', (e) => {
+          const files = e.target && e.target.files;
+          if (files && files[0]) {
+            const chosenFile = files[0];
+            handleUpload(chosenFile);
+            setTimeout(() => { try { e.target.value = ''; } catch (_) {} }, 800);
           }
         });
       }
 
-      // 3. Initial Render & Optional Saved Google Drive Auto-Sync
       try {
         populateYearControls();
         renderAll();
@@ -3473,13 +3488,6 @@
         console.error('Initial dashboard render error:', initErr);
       }
 
-      try {
-        const savedDriveUrl = localStorage.getItem(GDRIVE_STORAGE_KEY);
-        if (savedDriveUrl && gdriveInput) {
-          gdriveInput.value = savedDriveUrl;
-          loadFromGoogleDriveUrl(savedDriveUrl, true);
-        }
-      } catch (_) {}
       window.addEventListener('dragover', (e) => e.preventDefault());
       window.addEventListener('drop', (e) => {
         e.preventDefault();
@@ -3488,11 +3496,8 @@
         }
       });
 
-      // Reset Master
+            // Reset Master
       document.getElementById('btn-reset-master').addEventListener('click', () => {
-        try { localStorage.removeItem(GDRIVE_STORAGE_KEY); } catch (_) {}
-        const gdIn = document.getElementById('gdrive-link-input');
-        if (gdIn) gdIn.value = '';
         masterData = buildPreloadedDataset();
         state.fy = 'FY 2025-26';
         state.ward = 'ALL';
