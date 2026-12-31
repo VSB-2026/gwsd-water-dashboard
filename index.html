@@ -116,7 +116,14 @@
         display: block !important;
         margin: 0 !important;
       }
+      body.print-section-mode header,
+      body.print-section-mode nav,
+      body.print-section-mode #kpi-cards-section,
+      body.print-section-mode section.no-print,
       body.print-section-mode .tab-panel > *:not(.print-target-section) {
+        display: none !important;
+      }
+      body.print-section-mode main > section:not(.tab-panel) {
         display: none !important;
       }
       body.print-section-mode .print-target-section {
@@ -9155,11 +9162,13 @@
       const targetEl = document.getElementById(sectionId);
       if (!targetEl) return;
 
-      const isMobileOrIos = /iPad|iPhone|iPod|Android/i.test(navigator.userAgent || '') ||
+      const ua = navigator.userAgent || '';
+      const isAndroidTablet = /Android/i.test(ua) && !/Mobile/i.test(ua);
+      const isMobileOrIos = /iPad|iPhone|iPod|Android/i.test(ua) ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-      // 1. On Laptop / Desktop: use exact native browser Print / Save as PDF layout (A4 Landscape)
-      if (!isMobileOrIos) {
+      // 1. On Laptop / Desktop & Android Tablets: use targeted single-section print-section-mode CSS (A4 Landscape)
+      if (!isMobileOrIos || isAndroidTablet) {
         const origTitle = document.title;
         const fyTag = state.fy === 'ALL' ? 'FY_2019-28_All' : state.fy.replace(/[^a-zA-Z0-9_-]/g, '_');
 
@@ -9682,11 +9691,7 @@
         state.category = 'ALL';
         state.status = 'ALL';
         state.search = '';
-        document.getElementById('filter-ward').value = 'ALL';
-        document.getElementById('filter-segment').value = 'ALL';
-        document.getElementById('filter-area').value = 'ALL';
-        document.getElementById('filter-category').value = 'ALL';
-        document.getElementById('filter-status').value = 'ALL';
+        if (typeof resetAllMultiSelects === 'function') resetAllMultiSelects();
         document.getElementById('filter-search').value = '';
         populateYearControls();
         renderAll();
