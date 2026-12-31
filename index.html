@@ -18,8 +18,8 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" onload="window.__cdnStatus.chart = true;" onerror="window.__cdnStatus.chart = false; console.warn('Chart.js CDN unavailable — falling back to table views.');"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js" onload="window.__cdnStatus.xlsx = true;" onerror="window.__cdnStatus.xlsx = false; console.warn('SheetJS CDN unavailable — Excel upload/export disabled.');"></script>
-  <script src="./GWSD Multi-Year Water Utility Billing &amp; Consumption Dashboard (2019–2028)_files/jspdf.umd.min.js.download" onload="window.__cdnStatus.jspdf = true;" onerror="window.__cdnStatus.jspdf = false;"></script>
-  <script src="./GWSD Multi-Year Water Utility Billing &amp; Consumption Dashboard (2019–2028)_files/jspdf.plugin.autotable.min.js.download" onload="window.__cdnStatus.autotable = true;" onerror="window.__cdnStatus.autotable = false;"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" onload="window.__cdnStatus.jspdf = true;" onerror="window.__cdnStatus.jspdf = false;"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js" onload="window.__cdnStatus.autotable = true;" onerror="window.__cdnStatus.autotable = false;"></script>
   <script>
     if (typeof tailwind !== 'undefined') {
       tailwind.config = {
@@ -9163,12 +9163,12 @@
       if (!targetEl) return;
 
       const ua = navigator.userAgent || '';
-      const isAndroidTablet = /Android/i.test(ua) && !/Mobile/i.test(ua);
-      const isMobileOrIos = /iPad|iPhone|iPod|Android/i.test(ua) ||
+      const isAndroid = /Android/i.test(ua);
+      const isMobileOrTablet = /iPad|iPhone|iPod|Android/i.test(ua) ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-      // 1. On Laptop / Desktop & Android Tablets: use targeted single-section print-section-mode CSS (A4 Landscape)
-      if (!isMobileOrIos || isAndroidTablet) {
+      // 1. On Laptop / Desktop: use exact native browser Print / Save as PDF layout (A4 Landscape)
+      if (!isMobileOrTablet) {
         const origTitle = document.title;
         const fyTag = state.fy === 'ALL' ? 'FY_2019-28_All' : state.fy.replace(/[^a-zA-Z0-9_-]/g, '_');
 
@@ -9238,7 +9238,22 @@
       let pdfBlob = null;
 
       try {
-        if (window.jspdf && window.jspdf.jsPDF) {
+        if (!(window.jspdf && window.jspdf.jsPDF)) {
+          await new Promise((resolve) => {
+            const s1 = document.createElement('script');
+            s1.src = 'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js';
+            s1.onload = () => {
+              const s2 = document.createElement('script');
+              s2.src = 'https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js';
+              s2.onload = resolve;
+              s2.onerror = resolve;
+              document.head.appendChild(s2);
+            };
+            s1.onerror = resolve;
+            document.head.appendChild(s1);
+          });
+        }
+        if (window.jspdf && window.jspdf.jsPDF && typeof window.jspdf.jsPDF.API.autoTable === 'function') {
           const { jsPDF } = window.jspdf;
           const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
           const pageWidth = doc.internal.pageSize.getWidth();   // 297mm
@@ -9327,13 +9342,17 @@
         }
 
         const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
-        if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
-          await navigator.share({
-            files: [pdfFile],
-            title: sectionTitle
-          });
-          showToast(`Generated ${fileName}`, 'success');
-          return;
+        if (!isAndroid && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+          try {
+            await navigator.share({
+              files: [pdfFile],
+              title: sectionTitle
+            });
+            showToast(`Generated ${fileName}`, 'success');
+            return;
+          } catch (shareErr) {
+            if (shareErr && shareErr.name === 'AbortError') return;
+          }
         }
 
         const blobUrl = URL.createObjectURL(pdfBlob);
@@ -9343,8 +9362,11 @@
         document.body.appendChild(a);
         a.click();
         a.remove();
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 20000);
-        showToast(`Saved A4 PDF: ${fileName}`, 'success');
+        if (isAndroid) {
+          try { window.open(blobUrl, '_blank'); } catch (_) {}
+        }
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+        showToast(`Ready A4 PDF downloaded: ${fileName}`, 'success');
       } catch (err) {
         if (err && err.name === 'AbortError') return;
         console.error('PDF generation error:', err);
