@@ -287,74 +287,109 @@
       <!-- Granular Dropdown & Search Slicers -->
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
         <!-- Municipal Ward -->
-        <div class="p-2 rounded-xl border border-slate-200 bg-slate-50/70">
-          <label for="filter-ward" class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Municipal Ward</label>
-          <select id="filter-ward" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500">
-            <option value="ALL">All Wards (5)</option>
-            <option value="A Ward">A Ward (39)</option>
-            <option value="B Ward">B Ward (26)</option>
-            <option value="E Ward">E Ward (9)</option>
-            <option value="G/South Ward">G/South Ward (3)</option>
-            <option value="G/North Ward">G/North Ward (2)</option>
-          </select>
+        <div class="p-2 rounded-xl border border-slate-200 bg-slate-50/70 relative ms-dropdown-wrap" data-ms-key="ward">
+          <label for="filter-ward-btn" class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Municipal Ward</label>
+          <button id="filter-ward-btn" type="button" class="ms-toggle w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 flex items-center justify-between gap-1.5 text-left">
+            <span class="ms-label truncate">All Wards (5)</span>
+            <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div id="filter-ward-menu" class="ms-menu hidden absolute left-0 right-0 mt-1 z-40 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 max-h-60 overflow-y-auto space-y-0.5">
+            <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-100 cursor-pointer text-xs font-semibold text-slate-900 border-b border-slate-100 mb-1">
+              <input type="checkbox" class="ms-all rounded border-slate-300 text-teal-600 focus:ring-teal-500" checked>
+              <span class="truncate">All Wards (5)</span>
+            </label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="A Ward" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">A Ward (39)</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="B Ward" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">B Ward (26)</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="E Ward" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">E Ward (9)</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="G/South Ward" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">G/South Ward (3)</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="G/North Ward" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">G/North Ward (2)</span></label>
+          </div>
         </div>
 
         <!-- Functional Segment -->
-        <div class="p-2 rounded-xl border border-slate-200 bg-slate-50/70">
-          <label for="filter-segment" class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Functional Segment</label>
-          <select id="filter-segment" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500">
-            <option value="ALL">All Segments (79)</option>
-            <option value="Operational Area">Operational Area (14)</option>
-            <option value="Domestic">Domestic (All 26)</option>
-            <option value="Outside - Admin">Outside - Admin (7)</option>
-            <option value="Lessee">Lessee (Sub-Conns 25)</option>
-            <option value="Outside - Commercial">Outside - Commercial (7)</option>
-          </select>
+        <div class="p-2 rounded-xl border border-slate-200 bg-slate-50/70 relative ms-dropdown-wrap" data-ms-key="segment">
+          <label for="filter-segment-btn" class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Functional Segment</label>
+          <button id="filter-segment-btn" type="button" class="ms-toggle w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 flex items-center justify-between gap-1.5 text-left">
+            <span class="ms-label truncate">All Segments (79)</span>
+            <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div id="filter-segment-menu" class="ms-menu hidden absolute left-0 right-0 mt-1 z-40 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 max-h-60 overflow-y-auto space-y-0.5">
+            <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-100 cursor-pointer text-xs font-semibold text-slate-900 border-b border-slate-100 mb-1">
+              <input type="checkbox" class="ms-all rounded border-slate-300 text-teal-600 focus:ring-teal-500" checked>
+              <span class="truncate">All Segments (79)</span>
+            </label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="Operational Area" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">Operational Area (14)</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="Domestic" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">Domestic (All 26)</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="Outside - Admin" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">Outside - Admin (7)</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="Lessee" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">Lessee (Sub-Conns 25)</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="Outside - Commercial" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">Outside - Commercial (7)</span></label>
+          </div>
         </div>
 
         <!-- Operational / Billing Area -->
-        <div class="p-2 rounded-xl border border-slate-200 bg-slate-50/70">
-          <label for="filter-area" class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Operational / Area</label>
-          <select id="filter-area" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500">
-            <option value="ALL">All Areas</option>
-            <option value="Indira Dock">Indira Dock</option>
-            <option value="Victoria Dock">Victoria Dock</option>
-            <option value="Mallet Bndr">Mallet Bndr</option>
-            <option value="Sassoon Dock">Sassoon Dock</option>
-            <option value="Domestic">Domestic</option>
-            <option value="Outside - Admin">Outside - Admin</option>
-            <option value="Lessee">Lessee</option>
-            <option value="Outside - Commercial">Outside - Commercial</option>
-          </select>
+        <div class="p-2 rounded-xl border border-slate-200 bg-slate-50/70 relative ms-dropdown-wrap" data-ms-key="area">
+          <label for="filter-area-btn" class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Operational / Area</label>
+          <button id="filter-area-btn" type="button" class="ms-toggle w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 flex items-center justify-between gap-1.5 text-left">
+            <span class="ms-label truncate">All Areas</span>
+            <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div id="filter-area-menu" class="ms-menu hidden absolute left-0 right-0 mt-1 z-40 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 max-h-60 overflow-y-auto space-y-0.5">
+            <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-100 cursor-pointer text-xs font-semibold text-slate-900 border-b border-slate-100 mb-1">
+              <input type="checkbox" class="ms-all rounded border-slate-300 text-teal-600 focus:ring-teal-500" checked>
+              <span class="truncate">All Areas</span>
+            </label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="Indira Dock" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">Indira Dock</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="Victoria Dock" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">Victoria Dock</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="Mallet Bndr" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">Mallet Bndr</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="Sassoon Dock" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">Sassoon Dock</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="Domestic" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">Domestic</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="Outside - Admin" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">Outside - Admin</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="Lessee" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">Lessee</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="Outside - Commercial" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">Outside - Commercial</span></label>
+          </div>
         </div>
 
         <!-- Category -->
-        <div class="p-2 rounded-xl border border-slate-200 bg-slate-50/70">
-          <label for="filter-category" class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Category</label>
-          <select id="filter-category" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500">
-            <option value="ALL">All (Comm &amp; Dom)</option>
-            <option value="Commercial">Commercial (53)</option>
-            <option value="Domestic">Domestic (26)</option>
-          </select>
+        <div class="p-2 rounded-xl border border-slate-200 bg-slate-50/70 relative ms-dropdown-wrap" data-ms-key="category">
+          <label for="filter-category-btn" class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Category</label>
+          <button id="filter-category-btn" type="button" class="ms-toggle w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 flex items-center justify-between gap-1.5 text-left">
+            <span class="ms-label truncate">All (Comm & Dom)</span>
+            <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div id="filter-category-menu" class="ms-menu hidden absolute left-0 right-0 mt-1 z-40 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 max-h-60 overflow-y-auto space-y-0.5">
+            <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-100 cursor-pointer text-xs font-semibold text-slate-900 border-b border-slate-100 mb-1">
+              <input type="checkbox" class="ms-all rounded border-slate-300 text-teal-600 focus:ring-teal-500" checked>
+              <span class="truncate">All (Comm & Dom)</span>
+            </label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="Commercial" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">Commercial (53)</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="Domestic" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">Domestic (26)</span></label>
+          </div>
         </div>
 
         <!-- Meter Status -->
-        <div class="p-2 rounded-xl border border-slate-200 bg-slate-50/70">
-          <label for="filter-status" class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Meter Status</label>
-          <select id="filter-status" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500">
-            <option value="ALL">All Statuses</option>
-            <option value="MOK">MOK</option>
-            <option value="MMR">MMR</option>
-            <option value="RNR">RNR</option>
-            <option value="NAT">NAT</option>
-            <option value="NOM">NOM</option>
-            <option value="COF">COF</option>
-            <option value="RVS">RVS</option>
-            <option value="NAP">NAP</option>
-            <option value="EXM">EXM</option>
-            <option value="PER">PER</option>
-            <option value="NON_MOK">Any Non-MOK Anomaly</option>
-          </select>
+        <div class="p-2 rounded-xl border border-slate-200 bg-slate-50/70 relative ms-dropdown-wrap" data-ms-key="status">
+          <label for="filter-status-btn" class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Meter Status</label>
+          <button id="filter-status-btn" type="button" class="ms-toggle w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 flex items-center justify-between gap-1.5 text-left">
+            <span class="ms-label truncate">All Statuses</span>
+            <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div id="filter-status-menu" class="ms-menu hidden absolute left-0 right-0 mt-1 z-40 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 max-h-60 overflow-y-auto space-y-0.5">
+            <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-100 cursor-pointer text-xs font-semibold text-slate-900 border-b border-slate-100 mb-1">
+              <input type="checkbox" class="ms-all rounded border-slate-300 text-teal-600 focus:ring-teal-500" checked>
+              <span class="truncate">All Statuses</span>
+            </label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="MOK" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">MOK</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="MMR" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">MMR</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="RNR" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">RNR</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="NAT" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">NAT</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="NOM" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">NOM</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="COF" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">COF</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="RVS" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">RVS</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="NAP" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">NAP</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="EXM" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">EXM</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="PER" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">PER</span></label>
+                <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-teal-50 cursor-pointer text-xs text-slate-800"><input type="checkbox" value="NON_MOK" class="ms-option rounded border-slate-300 text-teal-600 focus:ring-teal-500"><span class="truncate">Any Non-MOK Anomaly</span></label>
+          </div>
         </div>
 
         <!-- Search CCN / Location / MRB -->
@@ -7519,25 +7554,31 @@
     function getFilteredConnections() {
       const q = state.search.trim().toLowerCase();
       return masterData.connections.filter(c => {
-        if (state.ward !== 'ALL' && c.ward !== state.ward) return false;
-        if (state.segment !== 'ALL' && c.seg !== state.segment) return false;
-        if (state.area !== 'ALL' && c.area !== state.area) return false;
-        if (state.category !== 'ALL' && c.cat !== state.category) return false;
+        const matchMulti = (val, filterVal) => {
+          if (!filterVal || filterVal === 'ALL') return true;
+          if (Array.isArray(filterVal)) return filterVal.length === 0 || filterVal.includes(val);
+          return val === filterVal;
+        };
+        if (!matchMulti(c.ward, state.ward)) return false;
+        if (!matchMulti(c.seg, state.segment)) return false;
+        if (!matchMulti(c.area, state.area)) return false;
+        if (!matchMulti(c.cat, state.category)) return false;
         if (q) {
           const hay = `${c.ccn} ${c.loc} ${c.mrb} ${c.ward} ${c.area} ${c.seg}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
-        if (state.status !== 'ALL') {
+        const statusList = Array.isArray(state.status) ? state.status : (state.status === 'ALL' ? [] : [state.status]);
+        if (statusList.length > 0) {
           const yrs = getActiveYearsList();
           const allStatuses = [];
           yrs.forEach(fy => {
             if (c.yearly[fy]) allStatuses.push(...c.yearly[fy].st.map(s => String(s || '').trim().toUpperCase()));
           });
-          if (state.status === 'NON_MOK') {
-            if (!allStatuses.some(s => s && s !== 'MOK')) return false;
-          } else {
-            if (!allStatuses.includes(state.status)) return false;
-          }
+          const matchedStatus = statusList.some(st => st === 'NON_MOK'
+            ? allStatuses.some(s => s && s !== 'MOK')
+            : allStatuses.includes(st)
+          );
+          if (!matchedStatus) return false;
         }
         return true;
       });
@@ -9561,9 +9602,15 @@
           if (!masterData.years.includes(state.fy) && state.fy !== 'ALL') {
             state.fy = masterData.years[masterData.years.length - 1];
           }
+          try {
+            localStorage.setItem('gwsd_v6_last_master', JSON.stringify(masterData));
+            localStorage.setItem('gwsd_v6_last_state', JSON.stringify({ fy: state.fy }));
+          } catch (storageErr) {
+            console.warn('Could not retain uploaded dataset in browser memory (localStorage quota).', storageErr);
+          }
           populateYearControls();
           renderAll();
-          showToast(`Loaded "${file.name}" (${parsed.connections.length} connections across ${parsed.years.length} years • Column BU Area Segment linked)`, 'success');
+          showToast(`Loaded & retained "${file.name}" in browser memory (${parsed.connections.length} connections across ${parsed.years.length} years)`, 'success');
         } catch (err) {
           console.error(err);
           showToast(err.message || 'Failed to parse Excel workbook.', 'error');
@@ -9593,6 +9640,20 @@
       }
 
       try {
+        const savedMaster = localStorage.getItem('gwsd_v6_last_master');
+        if (savedMaster) {
+          const parsedSaved = JSON.parse(savedMaster);
+          if (parsedSaved && Array.isArray(parsedSaved.connections) && parsedSaved.connections.length > 0) {
+            masterData = parsedSaved;
+            const savedState = JSON.parse(localStorage.getItem('gwsd_v6_last_state') || '{}');
+            if (savedState.fy && (masterData.years.includes(savedState.fy) || savedState.fy === 'ALL')) {
+              state.fy = savedState.fy;
+            }
+          }
+        }
+      } catch (_) {}
+
+      try {
         populateYearControls();
         renderAll();
       } catch (initErr) {
@@ -9609,6 +9670,10 @@
 
             // Reset Master
       document.getElementById('btn-reset-master').addEventListener('click', () => {
+        try {
+          localStorage.removeItem('gwsd_v6_last_master');
+          localStorage.removeItem('gwsd_v6_last_state');
+        } catch (_) {}
         masterData = buildPreloadedDataset();
         state.fy = 'FY 2025-26';
         state.ward = 'ALL';
@@ -9632,11 +9697,65 @@
       document.getElementById('btn-export-excel').addEventListener('click', exportFilteredWorkbook);
 
       // Filter Controls
-      document.getElementById('filter-ward').addEventListener('change', (e) => { state.ward = e.target.value; renderAll(); });
-      document.getElementById('filter-segment').addEventListener('change', (e) => { state.segment = e.target.value; renderAll(); });
-      document.getElementById('filter-area').addEventListener('change', (e) => { state.area = e.target.value; renderAll(); });
-      document.getElementById('filter-category').addEventListener('change', (e) => { state.category = e.target.value; renderAll(); });
-      document.getElementById('filter-status').addEventListener('change', (e) => { state.status = e.target.value; renderAll(); });
+      const syncMultiSelectUI = (wrap) => {
+        const key = wrap.dataset.msKey;
+        const allCb = wrap.querySelector('.ms-all');
+        const opts = Array.from(wrap.querySelectorAll('.ms-option'));
+        const lbl = wrap.querySelector('.ms-label');
+        const selected = opts.filter(cb => cb.checked).map(cb => cb.value);
+        if (allCb) allCb.checked = selected.length === 0;
+        if (state) state[key] = selected.length === 0 ? 'ALL' : selected;
+        if (lbl) {
+          if (selected.length === 0) lbl.textContent = allCb ? allCb.nextElementSibling.textContent : 'All';
+          else if (selected.length === 1) lbl.textContent = selected[0];
+          else lbl.textContent = `${selected.length} selected`;
+        }
+      };
+
+      const resetAllMultiSelects = () => {
+        document.querySelectorAll('.ms-dropdown-wrap').forEach(wrap => {
+          wrap.querySelectorAll('.ms-option').forEach(cb => { cb.checked = false; });
+          syncMultiSelectUI(wrap);
+        });
+      };
+
+      document.querySelectorAll('.ms-dropdown-wrap').forEach(wrap => {
+        const btn = wrap.querySelector('.ms-toggle');
+        const menu = wrap.querySelector('.ms-menu');
+        const allCb = wrap.querySelector('.ms-all');
+        const opts = Array.from(wrap.querySelectorAll('.ms-option'));
+
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isHidden = menu.classList.contains('hidden');
+          document.querySelectorAll('.ms-menu').forEach(m => m.classList.add('hidden'));
+          if (isHidden) menu.classList.remove('hidden');
+        });
+
+        if (allCb) {
+          allCb.addEventListener('change', () => {
+            opts.forEach(cb => { cb.checked = false; });
+            syncMultiSelectUI(wrap);
+            renderAll();
+          });
+        }
+
+        opts.forEach(cb => {
+          cb.addEventListener('change', () => {
+            syncMultiSelectUI(wrap);
+            renderAll();
+          });
+        });
+
+        syncMultiSelectUI(wrap);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.ms-dropdown-wrap')) {
+          document.querySelectorAll('.ms-menu').forEach(m => m.classList.add('hidden'));
+        }
+      });
+
       document.getElementById('filter-search').addEventListener('input', (e) => { state.search = e.target.value; renderAll(); });
 
       document.getElementById('btn-reset-filters').addEventListener('click', () => {
@@ -9647,11 +9766,7 @@
         state.category = 'ALL';
         state.status = 'ALL';
         state.search = '';
-        document.getElementById('filter-ward').value = 'ALL';
-        document.getElementById('filter-segment').value = 'ALL';
-        document.getElementById('filter-area').value = 'ALL';
-        document.getElementById('filter-category').value = 'ALL';
-        document.getElementById('filter-status').value = 'ALL';
+        resetAllMultiSelects();
         document.getElementById('filter-search').value = '';
         populateYearControls();
         renderAll();
